@@ -31,6 +31,27 @@ let kataKunci = "";
 
 
 /* =========================================
+   HELPER
+========================================= */
+
+function esc(teks) {
+
+    return String(teks == null ? "" : teks)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+}
+
+function pesanKosong(teks) {
+
+    return '<div class="pesan-kosong">' + esc(teks) + '</div>';
+
+}
+
+
+/* =========================================
    FORMAT RUPIAH
 ========================================= */
 
@@ -75,6 +96,18 @@ async function ambilDataStok() {
             "Gagal mengambil stok:",
             error
         );
+
+        const wadahMenu = document.getElementById("daftarMenu");
+
+        if (wadahMenu) {
+
+            wadahMenu.innerHTML = pesanKosong(
+                "Gagal memuat data dari database: " +
+                (error.message || "tidak diketahui") +
+                ". Periksa koneksi internet dan pengaturan akses (RLS) tabel 'stok' di Supabase."
+            );
+
+        }
 
         return;
 
@@ -215,6 +248,25 @@ function tampilkanMenu() {
 
 
     /* =====================================
+       JIKA KOSONG, TAMPILKAN PESAN
+    ===================================== */
+
+    if (menuTampil.length === 0) {
+
+        daftarMenu.innerHTML = pesanKosong(
+            menu.length === 0
+                ? "Belum ada data menu. Pastikan baris di tabel 'stok' memiliki kolom tipe = 'menu'."
+                : "Tidak ada menu yang cocok dengan filter atau pencarian."
+        );
+
+        updateRingkasan();
+
+        return;
+
+    }
+
+
+    /* =====================================
        KELOMPOKKAN BERDASARKAN HARGA
     ===================================== */
 
@@ -336,7 +388,7 @@ function tampilkanMenu() {
                     card.innerHTML = `
 
                         <h3>
-                            ${item.nama}
+                            ${esc(item.nama)}
                         </h3>
 
                         <p class="harga">
@@ -378,7 +430,7 @@ function tampilkanMenu() {
                             <button
                                 type="button"
                                 class="kurang"
-                                onclick="kurangiStok(${item.id})"
+                                onclick="kurangiStok('${item.id}')"
                             >
 
                                 − Kurangi
@@ -389,7 +441,7 @@ function tampilkanMenu() {
                             <button
                                 type="button"
                                 class="tambah"
-                                onclick="tambahStok(${item.id})"
+                                onclick="tambahStok('${item.id}')"
                             >
 
                                 + Tambah
@@ -655,7 +707,7 @@ async function tambahStok(id) {
     const item =
         menu.find(function(item) {
 
-            return item.id === id;
+            return String(item.id) === String(id);
 
         });
 
@@ -682,7 +734,7 @@ async function tambahStok(id) {
                     new Date().toISOString()
 
             })
-            .eq("id", id);
+            .eq("id", item.id);
 
 
     if (error) {
@@ -728,7 +780,7 @@ async function kurangiStok(id) {
     const item =
         menu.find(function(item) {
 
-            return item.id === id;
+            return String(item.id) === String(id);
 
         });
 
@@ -764,7 +816,7 @@ async function kurangiStok(id) {
                     new Date().toISOString()
 
             })
-            .eq("id", id);
+            .eq("id", item.id);
 
 
     if (error) {
@@ -886,6 +938,17 @@ function tampilkanExtraTopping() {
     container.innerHTML = "";
 
 
+    if (extraTopping.length === 0) {
+
+        container.innerHTML = pesanKosong(
+            "Belum ada data topping."
+        );
+
+        return;
+
+    }
+
+
     extraTopping.forEach(
         function(item) {
 
@@ -933,7 +996,7 @@ function tampilkanExtraTopping() {
             card.innerHTML = `
 
                 <p class="topping-nama">
-                    ${item.nama}
+                    ${esc(item.nama)}
                 </p>
 
 
@@ -976,7 +1039,7 @@ function tampilkanExtraTopping() {
                     <button
                         type="button"
                         class="topping-kurang"
-                        onclick="kurangiTopping(${item.id})"
+                        onclick="kurangiTopping('${item.id}')"
                     >
 
                         − Kurangi
@@ -987,7 +1050,7 @@ function tampilkanExtraTopping() {
                     <button
                         type="button"
                         class="topping-tambah"
-                        onclick="tambahTopping(${item.id})"
+                        onclick="tambahTopping('${item.id}')"
                     >
 
                         + Tambah
@@ -1019,7 +1082,7 @@ async function tambahTopping(id) {
         extraTopping.find(
             function(item) {
 
-                return item.id === id;
+                return String(item.id) === String(id);
 
             }
         );
@@ -1047,7 +1110,7 @@ async function tambahTopping(id) {
                     new Date().toISOString()
 
             })
-            .eq("id", id);
+            .eq("id", item.id);
 
 
     if (error) {
@@ -1089,7 +1152,7 @@ async function kurangiTopping(id) {
         extraTopping.find(
             function(item) {
 
-                return item.id === id;
+                return String(item.id) === String(id);
 
             }
         );
@@ -1126,7 +1189,7 @@ async function kurangiTopping(id) {
                     new Date().toISOString()
 
             })
-            .eq("id", id);
+            .eq("id", item.id);
 
 
     if (error) {
@@ -1263,6 +1326,8 @@ if (formMenu) {
 
             tutupForm();
 
+            await ambilDataStok();
+
         }
     );
 
@@ -1323,8 +1388,8 @@ supabaseClient
                             function(item) {
 
                                 return (
-                                    item.id ===
-                                    data.id
+                                    String(item.id) ===
+                                    String(data.id)
                                 );
 
                             }
@@ -1365,8 +1430,8 @@ supabaseClient
                             function(item) {
 
                                 return (
-                                    item.id ===
-                                    data.id
+                                    String(item.id) ===
+                                    String(data.id)
                                 );
 
                             }
