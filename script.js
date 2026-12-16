@@ -1,100 +1,21 @@
 /* =========================================
-   PENYIMPANAN DATA (localStorage)
-   Data tersimpan di browser perangkat ini.
+   KONEKSI SUPABASE
 ========================================= */
 
-const KUNCI_PENYIMPANAN = "rotiBakarStok.v2";
+const SUPABASE_URL =
+    "https://dlypehgyoijohrxshtus.supabase.co";
 
-/* Data awal, dipakai hanya saat penyimpanan masih kosong.
-   Silakan ubah sesuai menu asli. */
-const DATA_AWAL = [
-    { id: 1, nama: "Melon + Melon",                    harga: 13000, stok: 20, batas_minimum: 5, tipe: "menu" },
-    { id: 2, nama: "Anggur + Anggur",                  harga: 13000, stok: 20, batas_minimum: 5, tipe: "menu" },
-    { id: 3, nama: "Nanas + Nanas",                    harga: 13000, stok: 20, batas_minimum: 5, tipe: "menu" },
-    { id: 4, nama: "Strowberry + Strowberry",          harga: 13000, stok: 20, batas_minimum: 5, tipe: "menu" },
-    { id: 5, nama: "Anggur + Strowberry",              harga: 13000, stok: 20, batas_minimum: 5, tipe: "menu" },
-    { id: 6, nama: "Strowberry + Melon",               harga: 13000, stok: 20, batas_minimum: 5, tipe: "menu" },
-    { id: 7, nama: "Strowberry + Nanas",               harga: 13000, stok: 20, batas_minimum: 5, tipe: "menu" },
-    { id: 8, nama: "Coklat + Coklat",                  harga: 15000, stok: 20, batas_minimum: 5, tipe: "menu" },
-    { id: 9, nama: "Coklat + Melon",                   harga: 15000, stok: 20, batas_minimum: 5, tipe: "menu" },
-    { id: 10, nama: "Coklat + Nanas",                   harga: 15000, stok: 20, batas_minimum: 5, tipe: "menu" },
-    { id: 11, nama: "Coklat + Strowberry",              harga: 15000, stok: 20, batas_minimum: 5, tipe: "menu" },
-    { id: 12, nama: "Coklat + Kacang",                  harga: 15000, stok: 20, batas_minimum: 5, tipe: "menu" },
-    { id: 13, nama: "Coklat + Anggur",                  harga: 15000, stok: 20, batas_minimum: 5, tipe: "menu" },
-    { id: 14, nama: "Coklat + Durian",                  harga: 16000, stok: 20, batas_minimum: 5, tipe: "menu" },
-    { id: 15, nama: "Coklat + Greentea",                harga: 16000, stok: 20, batas_minimum: 5, tipe: "menu" },
-    { id: 16, nama: "Coklat + Pisang",                  harga: 16000, stok: 20, batas_minimum: 5, tipe: "menu" },
-    { id: 17, nama: "Coklat + Vanila",                  harga: 16000, stok: 20, batas_minimum: 5, tipe: "menu" },
-    { id: 18, nama: "Keju + Coklat",                    harga: 17000, stok: 20, batas_minimum: 5, tipe: "menu" },
-    { id: 19, nama: "Keju + Nanas",                     harga: 17000, stok: 20, batas_minimum: 5, tipe: "menu" },
-    { id: 20, nama: "Keju + Melon",                     harga: 17000, stok: 20, batas_minimum: 5, tipe: "menu" },
-    { id: 21, nama: "Keju + Anggur",                    harga: 17000, stok: 20, batas_minimum: 5, tipe: "menu" },
-    { id: 22, nama: "Keju + Strowberry",                harga: 17000, stok: 20, batas_minimum: 5, tipe: "menu" },
-    { id: 23, nama: "Keju + Vanila",                    harga: 17000, stok: 20, batas_minimum: 5, tipe: "menu" },
-    { id: 24, nama: "Keju + Durian",                    harga: 18000, stok: 20, batas_minimum: 5, tipe: "menu" },
-    { id: 25, nama: "Keju + Kacang",                    harga: 18000, stok: 20, batas_minimum: 5, tipe: "menu" },
-    { id: 26, nama: "Keju + Pisang",                    harga: 18000, stok: 20, batas_minimum: 5, tipe: "menu" },
-    { id: 27, nama: "Keju + Greentea",                  harga: 20000, stok: 20, batas_minimum: 5, tipe: "menu" },
-    { id: 28, nama: "Keju + Keju",                      harga: 20000, stok: 20, batas_minimum: 5, tipe: "menu" },
-    { id: 29, nama: "Keju + Anggur + Coklat",           harga: 20000, stok: 20, batas_minimum: 5, tipe: "menu" },
-    { id: 30, nama: "Keju + Kacang + Coklat",           harga: 20000, stok: 20, batas_minimum: 5, tipe: "menu" },
-    { id: 31, nama: "Durian + Durian",                  harga: 20000, stok: 20, batas_minimum: 5, tipe: "menu" },
-    { id: 32, nama: "Keju + Strowberry + Coklat",       harga: 20000, stok: 20, batas_minimum: 5, tipe: "menu" },
-    { id: 33, nama: "Keju + Coklat + Durian",           harga: 22000, stok: 20, batas_minimum: 5, tipe: "menu" },
-    { id: 34, nama: "Keju + Pisang + Durian + Coklat",  harga: 24000, stok: 20, batas_minimum: 5, tipe: "menu" },
-    { id: 35, nama: "Extra Keju",                       harga: 4000, stok: 20, batas_minimum: 5, tipe: "topping" },
-    { id: 36, nama: "Extra Oreo",                       harga: 4000, stok: 20, batas_minimum: 5, tipe: "topping" },
-    { id: 37, nama: "Extra Greentea",                   harga: 4000, stok: 20, batas_minimum: 5, tipe: "topping" }
-];
+const SUPABASE_KEY =
+    "sb_publishable_dhY_gV48v71cHvNDCmFilA_2yqPCTdj";
 
-function muatData() {
+let supabaseClient = null;
 
-    try {
+if (window.supabase) {
 
-        const teks = localStorage.getItem(KUNCI_PENYIMPANAN);
-
-        if (teks) {
-
-            const hasil = JSON.parse(teks);
-
-            if (Array.isArray(hasil)) {
-
-                return hasil;
-
-            }
-
-        }
-
-    } catch (error) {
-
-        console.error("Gagal membaca penyimpanan:", error);
-
-    }
-
-    return DATA_AWAL.map(function(item) {
-
-        return Object.assign({}, item);
-
-    });
-
-}
-
-function simpanData() {
-
-    try {
-
-        localStorage.setItem(
-            KUNCI_PENYIMPANAN,
-            JSON.stringify(semuaData)
-        );
-
-    } catch (error) {
-
-        console.error("Gagal menyimpan data:", error);
-
-        alert("Data tidak dapat disimpan di browser ini.");
-
-    }
+    supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+    );
 
 }
 
@@ -103,48 +24,13 @@ function simpanData() {
    DATA
 ========================================= */
 
-let semuaData = muatData();
+let menu = [];
+
+let extraTopping = [];
 
 let filterAktif = "Semua";
 
 let kataKunci = "";
-
-
-function ambilMenu() {
-
-    return semuaData.filter(function(item) {
-
-        return item.tipe === "menu";
-
-    });
-
-}
-
-function ambilTopping() {
-
-    return semuaData.filter(function(item) {
-
-        return item.tipe === "topping";
-
-    });
-
-}
-
-function cariItem(id) {
-
-    return semuaData.find(function(item) {
-
-        return String(item.id) === String(id);
-
-    });
-
-}
-
-function stokRendah(item) {
-
-    return Number(item.stok) <= Number(item.batas_minimum);
-
-}
 
 
 /* =========================================
@@ -173,14 +59,116 @@ function rupiah(angka) {
 
 }
 
+function stokRendah(item) {
+
+    return Number(item.stok) <= Number(item.batas_minimum);
+
+}
+
+function cariItem(id) {
+
+    const semua = menu.concat(extraTopping);
+
+    return semua.find(function(item) {
+
+        return String(item.id) === String(id);
+
+    });
+
+}
+
+function tampilkanGalat(teks) {
+
+    const daftarMenu = document.getElementById("daftarMenu");
+
+    const toppingList = document.getElementById("extraToppingList");
+
+    if (daftarMenu) {
+
+        daftarMenu.innerHTML = pesanKosong(teks);
+
+    }
+
+    if (toppingList) {
+
+        toppingList.innerHTML = pesanKosong(teks);
+
+    }
+
+}
+
+
+/* =========================================
+   AMBIL DATA SUPABASE
+========================================= */
+
+async function ambilDataStok() {
+
+    if (!supabaseClient) {
+
+        tampilkanGalat(
+            "Library Supabase gagal dimuat. Periksa koneksi internet lalu muat ulang halaman."
+        );
+
+        return;
+
+    }
+
+
+    const { data, error } =
+        await supabaseClient
+            .from("stok")
+            .select("*")
+            .order("harga", {
+                ascending: true
+            });
+
+
+    if (error) {
+
+        console.error("Gagal mengambil stok:", error);
+
+        tampilkanGalat(
+            "Gagal memuat data dari database: " +
+            (error.message || "tidak diketahui") +
+            ". Periksa koneksi internet dan pengaturan akses (RLS) tabel 'stok' di Supabase."
+        );
+
+        return;
+
+    }
+
+
+    menu = data.filter(function(item) {
+
+        return String(item.tipe || "")
+            .trim()
+            .toLowerCase() === "menu";
+
+    });
+
+
+    extraTopping = data.filter(function(item) {
+
+        return String(item.tipe || "")
+            .trim()
+            .toLowerCase() === "topping";
+
+    });
+
+
+    tampilkanMenu();
+
+    tampilkanExtraTopping();
+
+}
+
 
 /* =========================================
    RINGKASAN
 ========================================= */
 
 function updateRingkasan() {
-
-    const menu = ambilMenu();
 
     let totalStok = 0;
 
@@ -198,11 +186,29 @@ function updateRingkasan() {
 
     });
 
-    document.getElementById("totalMenu").textContent = menu.length;
+    const totalMenuElement = document.getElementById("totalMenu");
 
-    document.getElementById("totalStok").textContent = totalStok;
+    const totalStokElement = document.getElementById("totalStok");
 
-    document.getElementById("stokHabis").textContent = jumlahHampirHabis;
+    const stokHabisElement = document.getElementById("stokHabis");
+
+    if (totalMenuElement) {
+
+        totalMenuElement.textContent = menu.length;
+
+    }
+
+    if (totalStokElement) {
+
+        totalStokElement.textContent = totalStok;
+
+    }
+
+    if (stokHabisElement) {
+
+        stokHabisElement.textContent = jumlahHampirHabis;
+
+    }
 
 }
 
@@ -223,7 +229,7 @@ function tampilkanMenu() {
 
     daftarMenu.innerHTML = "";
 
-    const menu = ambilMenu();
+    updateRingkasan();
 
 
     /* FILTER */
@@ -257,14 +263,11 @@ function tampilkanMenu() {
     });
 
 
-    updateRingkasan();
-
-
     if (menuTampil.length === 0) {
 
         daftarMenu.innerHTML = pesanKosong(
             menu.length === 0
-                ? "Belum ada menu. Klik tombol + Tambah Menu untuk menambahkan."
+                ? "Belum ada data menu. Pastikan baris di tabel 'stok' memiliki kolom tipe = 'menu'."
                 : "Tidak ada menu yang cocok dengan filter atau pencarian."
         );
 
@@ -413,9 +416,7 @@ function tampilkanExtraTopping() {
 
     container.innerHTML = "";
 
-    const topping = ambilTopping();
-
-    if (topping.length === 0) {
+    if (extraTopping.length === 0) {
 
         container.innerHTML = pesanKosong("Belum ada data topping.");
 
@@ -423,7 +424,7 @@ function tampilkanExtraTopping() {
 
     }
 
-    topping.forEach(function(item) {
+    extraTopping.forEach(function(item) {
 
         const rendah = stokRendah(item);
 
@@ -495,52 +496,27 @@ function tampilkanExtraTopping() {
 
 
 /* =========================================
-   UBAH STOK (MENU & TOPPING)
+   UPDATE TAMPILAN SATU KARTU (menu / topping)
 ========================================= */
 
-function ubahStok(id, selisih) {
+function perbaruiKartu(item) {
 
-    const item = cariItem(id);
+    const topping = String(item.tipe || "")
+        .trim()
+        .toLowerCase() === "topping";
 
-    if (!item) {
+    const awalan = topping ? "topping-" : "";
 
-        return;
+    const stokElement =
+        document.getElementById(awalan + "stok-" + item.id);
 
-    }
+    const statusElement =
+        document.getElementById(awalan + "status-" + item.id);
 
-    const stokBaru = Number(item.stok) + selisih;
-
-    if (stokBaru < 0) {
-
-        return;
-
-    }
-
-    item.stok = stokBaru;
-
-    simpanData();
-
-    if (item.tipe === "topping") {
-
-        tampilkanExtraTopping();
-
-    } else {
-
-        perbaruiKartuMenu(item);
-
-        updateRingkasan();
-
-    }
-
-}
-
-function perbaruiKartuMenu(item) {
-
-    const stokElement = document.getElementById("stok-" + item.id);
-
-    const statusElement = document.getElementById("status-" + item.id);
-
-    const card = document.querySelector('.menu[data-id="' + item.id + '"]');
+    const card = document.querySelector(
+        (topping ? ".topping-card" : ".menu") +
+        '[data-id="' + item.id + '"]'
+    );
 
     if (!stokElement || !statusElement || !card) {
 
@@ -563,6 +539,56 @@ function perbaruiKartuMenu(item) {
         statusElement.textContent = "✓ STOK AMAN";
 
     }
+
+}
+
+
+/* =========================================
+   UBAH STOK (MENU & TOPPING)
+========================================= */
+
+async function ubahStok(id, selisih) {
+
+    const item = cariItem(id);
+
+    if (!item || !supabaseClient) {
+
+        return;
+
+    }
+
+    const stokBaru = Number(item.stok) + selisih;
+
+    if (stokBaru < 0) {
+
+        return;
+
+    }
+
+    const { error } =
+        await supabaseClient
+            .from("stok")
+            .update({
+                stok: stokBaru,
+                updated_at: new Date().toISOString()
+            })
+            .eq("id", item.id);
+
+    if (error) {
+
+        console.error("Gagal mengubah stok:", error);
+
+        alert("Stok gagal diubah: " + (error.message || "kesalahan database"));
+
+        return;
+
+    }
+
+    item.stok = stokBaru;
+
+    perbaruiKartu(item);
+
+    updateRingkasan();
 
 }
 
@@ -634,9 +660,17 @@ const formMenu = document.getElementById("formMenu");
 
 if (formMenu) {
 
-    formMenu.addEventListener("submit", function(event) {
+    formMenu.addEventListener("submit", async function(event) {
 
         event.preventDefault();
+
+        if (!supabaseClient) {
+
+            alert("Koneksi database belum siap.");
+
+            return;
+
+        }
 
         const nama = document.getElementById("namaMenu").value.trim();
 
@@ -654,30 +688,32 @@ if (formMenu) {
 
         }
 
-        const idBaru = semuaData.reduce(function(maks, item) {
+        const { error } =
+            await supabaseClient
+                .from("stok")
+                .insert({
+                    nama: nama,
+                    harga: harga,
+                    stok: stok,
+                    batas_minimum: 5,
+                    tipe: tipe
+                });
 
-            return Math.max(maks, Number(item.id) || 0);
+        if (error) {
 
-        }, 0) + 1;
+            console.error(error);
 
-        semuaData.push({
-            id: idBaru,
-            nama: nama,
-            harga: harga,
-            stok: stok,
-            batas_minimum: 5,
-            tipe: tipe
-        });
+            alert("Item gagal ditambahkan: " + (error.message || "kesalahan database"));
 
-        simpanData();
+            return;
+
+        }
 
         formMenu.reset();
 
         tutupForm();
 
-        tampilkanMenu();
-
-        tampilkanExtraTopping();
+        await ambilDataStok();
 
     });
 
@@ -685,29 +721,59 @@ if (formMenu) {
 
 
 /* =========================================
-   SINKRON ANTAR TAB
-   Jika web dibuka di dua tab, perubahan ikut terbarui.
+   REAL-TIME
 ========================================= */
 
-window.addEventListener("storage", function(event) {
+if (supabaseClient) {
 
-    if (event.key === KUNCI_PENYIMPANAN) {
+    supabaseClient
+        .channel("stok-realtime")
+        .on(
+            "postgres_changes",
+            {
+                event: "*",
+                schema: "public",
+                table: "stok"
+            },
+            function(payload) {
 
-        semuaData = muatData();
+                if (payload.eventType === "UPDATE") {
 
-        tampilkanMenu();
+                    const data = payload.new;
 
-        tampilkanExtraTopping();
+                    const item = cariItem(data.id);
 
-    }
+                    if (item) {
 
-});
+                        item.stok = data.stok;
+
+                        item.batas_minimum = data.batas_minimum;
+
+                        perbaruiKartu(item);
+
+                        updateRingkasan();
+
+                    }
+
+                } else {
+
+                    ambilDataStok();
+
+                }
+
+            }
+        )
+        .subscribe(function(status) {
+
+            console.log("Realtime status:", status);
+
+        });
+
+}
 
 
 /* =========================================
    JALANKAN
 ========================================= */
 
-tampilkanMenu();
-
-tampilkanExtraTopping();
+ambilDataStok();
