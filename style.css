@@ -713,7 +713,8 @@ body {
 
     font-weight: bold;
 }
-#formMenu input {
+#formMenu input,
+#formMenu select {
     padding: 12px;
 
     border: 1px solid #ddd;
