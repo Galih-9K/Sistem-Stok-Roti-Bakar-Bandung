@@ -3,18 +3,48 @@
    Data tersimpan di browser perangkat ini.
 ========================================= */
 
-const KUNCI_PENYIMPANAN = "rotiBakarStok.v1";
+const KUNCI_PENYIMPANAN = "rotiBakarStok.v2";
 
 /* Data awal, dipakai hanya saat penyimpanan masih kosong.
    Silakan ubah sesuai menu asli. */
 const DATA_AWAL = [
-    { id: 1, nama: "Original",          harga: 10000, stok: 20, batas_minimum: 5, tipe: "menu" },
-    { id: 2, nama: "Coklat",            harga: 12000, stok: 15, batas_minimum: 5, tipe: "menu" },
-    { id: 3, nama: "Keju",              harga: 12000, stok: 4,  batas_minimum: 5, tipe: "menu" },
-    { id: 4, nama: "Pandan",            harga: 12000, stok: 10, batas_minimum: 5, tipe: "menu" },
-    { id: 5, nama: "Coklat + Keju",     harga: 15000, stok: 12, batas_minimum: 5, tipe: "menu" },
-    { id: 6, nama: "Extra Susu Kental", harga: 3000,  stok: 25, batas_minimum: 5, tipe: "topping" },
-    { id: 7, nama: "Extra Meises",      harga: 2000,  stok: 3,  batas_minimum: 5, tipe: "topping" }
+    { id: 1, nama: "Melon + Melon",                    harga: 13000, stok: 20, batas_minimum: 5, tipe: "menu" },
+    { id: 2, nama: "Anggur + Anggur",                  harga: 13000, stok: 20, batas_minimum: 5, tipe: "menu" },
+    { id: 3, nama: "Nanas + Nanas",                    harga: 13000, stok: 20, batas_minimum: 5, tipe: "menu" },
+    { id: 4, nama: "Strowberry + Strowberry",          harga: 13000, stok: 20, batas_minimum: 5, tipe: "menu" },
+    { id: 5, nama: "Anggur + Strowberry",              harga: 13000, stok: 20, batas_minimum: 5, tipe: "menu" },
+    { id: 6, nama: "Strowberry + Melon",               harga: 13000, stok: 20, batas_minimum: 5, tipe: "menu" },
+    { id: 7, nama: "Strowberry + Nanas",               harga: 13000, stok: 20, batas_minimum: 5, tipe: "menu" },
+    { id: 8, nama: "Coklat + Coklat",                  harga: 15000, stok: 20, batas_minimum: 5, tipe: "menu" },
+    { id: 9, nama: "Coklat + Melon",                   harga: 15000, stok: 20, batas_minimum: 5, tipe: "menu" },
+    { id: 10, nama: "Coklat + Nanas",                   harga: 15000, stok: 20, batas_minimum: 5, tipe: "menu" },
+    { id: 11, nama: "Coklat + Strowberry",              harga: 15000, stok: 20, batas_minimum: 5, tipe: "menu" },
+    { id: 12, nama: "Coklat + Kacang",                  harga: 15000, stok: 20, batas_minimum: 5, tipe: "menu" },
+    { id: 13, nama: "Coklat + Anggur",                  harga: 15000, stok: 20, batas_minimum: 5, tipe: "menu" },
+    { id: 14, nama: "Coklat + Durian",                  harga: 16000, stok: 20, batas_minimum: 5, tipe: "menu" },
+    { id: 15, nama: "Coklat + Greentea",                harga: 16000, stok: 20, batas_minimum: 5, tipe: "menu" },
+    { id: 16, nama: "Coklat + Pisang",                  harga: 16000, stok: 20, batas_minimum: 5, tipe: "menu" },
+    { id: 17, nama: "Coklat + Vanila",                  harga: 16000, stok: 20, batas_minimum: 5, tipe: "menu" },
+    { id: 18, nama: "Keju + Coklat",                    harga: 17000, stok: 20, batas_minimum: 5, tipe: "menu" },
+    { id: 19, nama: "Keju + Nanas",                     harga: 17000, stok: 20, batas_minimum: 5, tipe: "menu" },
+    { id: 20, nama: "Keju + Melon",                     harga: 17000, stok: 20, batas_minimum: 5, tipe: "menu" },
+    { id: 21, nama: "Keju + Anggur",                    harga: 17000, stok: 20, batas_minimum: 5, tipe: "menu" },
+    { id: 22, nama: "Keju + Strowberry",                harga: 17000, stok: 20, batas_minimum: 5, tipe: "menu" },
+    { id: 23, nama: "Keju + Vanila",                    harga: 17000, stok: 20, batas_minimum: 5, tipe: "menu" },
+    { id: 24, nama: "Keju + Durian",                    harga: 18000, stok: 20, batas_minimum: 5, tipe: "menu" },
+    { id: 25, nama: "Keju + Kacang",                    harga: 18000, stok: 20, batas_minimum: 5, tipe: "menu" },
+    { id: 26, nama: "Keju + Pisang",                    harga: 18000, stok: 20, batas_minimum: 5, tipe: "menu" },
+    { id: 27, nama: "Keju + Greentea",                  harga: 20000, stok: 20, batas_minimum: 5, tipe: "menu" },
+    { id: 28, nama: "Keju + Keju",                      harga: 20000, stok: 20, batas_minimum: 5, tipe: "menu" },
+    { id: 29, nama: "Keju + Anggur + Coklat",           harga: 20000, stok: 20, batas_minimum: 5, tipe: "menu" },
+    { id: 30, nama: "Keju + Kacang + Coklat",           harga: 20000, stok: 20, batas_minimum: 5, tipe: "menu" },
+    { id: 31, nama: "Durian + Durian",                  harga: 20000, stok: 20, batas_minimum: 5, tipe: "menu" },
+    { id: 32, nama: "Keju + Strowberry + Coklat",       harga: 20000, stok: 20, batas_minimum: 5, tipe: "menu" },
+    { id: 33, nama: "Keju + Coklat + Durian",           harga: 22000, stok: 20, batas_minimum: 5, tipe: "menu" },
+    { id: 34, nama: "Keju + Pisang + Durian + Coklat",  harga: 24000, stok: 20, batas_minimum: 5, tipe: "menu" },
+    { id: 35, nama: "Extra Keju",                       harga: 4000, stok: 20, batas_minimum: 5, tipe: "topping" },
+    { id: 36, nama: "Extra Oreo",                       harga: 4000, stok: 20, batas_minimum: 5, tipe: "topping" },
+    { id: 37, nama: "Extra Greentea",                   harga: 4000, stok: 20, batas_minimum: 5, tipe: "topping" }
 ];
 
 function muatData() {
