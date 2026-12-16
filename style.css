@@ -109,7 +109,7 @@ body {
    STOK
 ========================= */
 .stok-section {
-    padding: 70px 0;
+    padding: 70px 7%;
 }
 .section-header {
     margin-bottom: 35px;
@@ -1097,4 +1097,25 @@ footer p {
         text-align: left;
     }
 
+}
+
+/* =========================
+   PESAN KOSONG / ERROR
+========================= */
+.pesan-kosong {
+    grid-column: 1 / -1;
+
+    padding: 30px;
+
+    background-color: white;
+
+    color: #555;
+
+    border: 2px dashed #d1d5db;
+
+    border-radius: 12px;
+
+    text-align: center;
+
+    line-height: 1.6;
 }
